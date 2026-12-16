@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Dragon homepage motion demo</title>
+<meta name="claude:search" content="A concept homepage for Golden Dragon Afterschool, an after-school program in San Diego. Scroll through a pinned opening film, stacked color panels for each part of the afternoon, a sideways program gallery and a closing tour invitation. Bright, warm, spacious landing page with heavy scroll animation; photos are placeholders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Plan: one warm world, light only. Cream ground, plum ink, five warm color blocks.
+   Layout: huge rounded panels inset from the edges, wide empty margins, one idea per screen. */
+:root{--paper:#FFF6EA;--ink:#2B1B2E;--tangerine:#FF8A4C;--sun:#FFCB45;--rose:#FF9DB0;--leaf:#7DCB9C;--lilac:#CDB1F5;--sand:#EFE3D0;--ember:#C9491A;--serif:"Instrument Serif",Georgia,serif;
+--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Instrument Sans","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.035em;line-height:.95;margin:0;text-wrap:balance}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.ph{position:relative;overflow:hidden;border-radius:28px;display:flex;align-items:flex-end;padding:18px 20px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;font-size:15px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;text-decoration:none;transition:transform .25s}
+.btn:hover{transform:translateY(-3px)}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.02em}
+.lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:28px;padding:10px 12px 10px 24px;border-radius:999px;background:rgba(255,246,234,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(43,27,46,.08),0 12px 40px rgba(43,27,46,.08);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .8s;max-width:calc(100vw - 32px)}
+.nav.hide{transform:translate(-50%,-140%)}
+.nav strong{font-family:var(--display);font-weight:600;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;padding:12px 0;display:block}.nav ul a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+@media (max-width:900px){.nav ul{display:none}}
+</style>
+<nav class="nav" aria-label="Main">
+  <strong>Golden Dragon</strong>
+  <ul>
+    <li><a href="#afternoon">After School</a></li>
+    <li><a href="#programs">Camps</a></li>
+    <li><a href="#programs">Martial Arts</a></li>
+    <li><a href="#classes">Enrichment</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+  <a class="btn" href="https://app.jackrabbitclass.com/regv2.asp?id=558176">Register</a>
+</nav>
+
+<style>
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;padding:0 4vw}
+.film{position:absolute;inset:0;z-index:2;background:var(--ink) url(img/hero.jpg) center 30%/cover;--k:0;--s:0;clip-path:inset(calc(max(var(--k),var(--s))*31%) calc(max(var(--k),var(--s))*37%) round calc(var(--s)*36px));overflow:hidden}
+.big{position:relative;z-index:3;font-size:clamp(56px,10.5vw,180px);text-align:center;white-space:nowrap;visibility:hidden}
+html.anim .big{visibility:visible}
+.big span{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.big i{display:block;font-style:normal}
+.tile{position:absolute;z-index:0;border-radius:24px}
+.film .disc,.film .arc,.film .bar,.tag{display:none}
+.film::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,27,46,.8),rgba(43,27,46,0) 58%)}
+.film::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:calc(var(--s)*.62);pointer-events:none}
+.film-copy,.hint{color:var(--paper)}
+.film .disc{position:absolute;left:50%;top:50%;width:34vmin;height:34vmin;margin:-17vmin 0 0 -17vmin;border-radius:50%;background:var(--sun)}
+.film .arc{position:absolute;right:-12vmin;bottom:-12vmin;width:60vmin;height:60vmin;border-radius:50%;border:9vmin solid var(--rose)}
+.film .bar{position:absolute;left:8vw;top:16vh;width:22vmin;height:22vmin;border-radius:36% 64% 60% 40%;background:var(--lilac)}
+.film-copy{position:absolute;left:5vw;right:5vw;bottom:7vh;display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.film-copy h1{font-size:clamp(44px,8.2vw,150px);letter-spacing:-.045em}
+.film-copy h1 span{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
+.film-copy h1 i{display:block;font-style:normal}
+.film-copy p{margin:0;max-width:30ch;font-size:17px;font-weight:500}
+.tag{position:absolute;left:5vw;top:15vh;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.hint{position:absolute;z-index:3;bottom:28px;left:50%;transform:translateX(-50%);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+</style>
+<header class="hero" id="top">
+  <div class="tile" data-speed=".9" style="left:6vw;top:18vh;width:13vw;height:17vw;background:var(--rose)"></div>
+  <div class="tile" data-speed="1.6" style="right:8vw;top:13vh;width:10vw;height:10vw;border-radius:50%;background:var(--sun)"></div>
+  <div class="tile" data-speed="1.2" style="left:17vw;bottom:10vh;width:16vw;height:11vw;background:var(--leaf)"></div>
+  <div class="tile" data-speed=".7" style="right:14vw;bottom:14vh;width:12vw;height:16vw;background:var(--lilac)"></div>
+  <h2 class="big"><span><i>After school,</i></span><span><i>brighter.</i></span></h2>
+  <div class="film">
+    <div class="bar"></div><div class="arc"></div><div class="disc"></div>
+    <div class="tag">Placeholder for the opening film</div>
+    <div class="film-copy">
+      <h1><span><i>Busy, safe</i></span><span><i>and happy.</i></span></h1>
+      <p>School pickup, homework help, enrichment and martial arts in Sorrento Valley, until 6:00 PM.</p>
+    </div>
+  </div>
+  <div class="hint" aria-hidden="true">Scroll to explore</div>
+</header>
+
+<style>
+.say{padding:18vh 6vw 16vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:4vw}
+.lines{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(32px,4.7vw,86px);line-height:1.03;letter-spacing:-.045em}
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.ln>span{display:block}
+.ln.i1,.ln.i2{padding-left:0}
+@media (min-width:801px){.lines{white-space:nowrap}}
+html.anim .say{min-height:100vh;align-content:center;padding-top:8vh;padding-bottom:8vh}
+@media (max-width:800px){.say{grid-template-columns:minmax(0,1fr)}.ln.i1,.ln.i2{padding-left:0}}
+</style>
+<section class="say" aria-label="What we do">
+  <div class="lab" data-rise>(01) What we do</div>
+  <p class="lines">
+    <span class="ln"><span>We collect your child</span></span>
+    <span class="ln i1"><span>from school, finish</span></span>
+    <span class="ln"><span>the homework and</span></span>
+    <span class="ln i2"><span>fill what is left</span></span>
+    <span class="ln"><span>with things worth talking</span></span>
+    <span class="ln i1"><span>about at dinner.</span></span>
+  </p>
+</section>
+
+<style>
+.shot{position:relative;overflow:hidden;background:linear-gradient(155deg,#EAD6BE,#C8A583);display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:28px 32px;color:var(--ink)}
+.shot::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.32;mix-blend-mode:multiply;pointer-events:none}
+.shot>*{position:relative}
+.shot.has{background-size:cover;background-position:center}
+.shot.has::before{display:none}
+.shot .dir{font-family:var(--serif);font-style:italic;font-size:clamp(16px,1.45vw,23px);line-height:1.1;max-width:20ch;text-align:right}
+.shot.dusk{background:linear-gradient(155deg,#6A4459,#2B1B2E);color:var(--paper)}
+.shot.gold{background:linear-gradient(155deg,#F8DE96,#E3A741)}
+.shot.clay{background:linear-gradient(155deg,#F2AE88,#C8603A)}
+.full{height:80vh;position:relative}
+.full .shot{position:absolute;inset:0;--o:0;clip-path:inset(calc(var(--o)*36vh) calc(var(--o)*6vw) round calc(var(--o)*3px))}
+.full .shot::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(43,27,46,.78),rgba(43,27,46,0) 60%)}
+.full h2{position:absolute;left:6vw;bottom:7vh;z-index:2;font-weight:400;font-size:clamp(36px,5.8vw,104px);letter-spacing:-.05em;color:var(--paper)}
+@media (min-width:801px){html.anim .full{height:100vh}}
+</style>
+<section class="full" aria-label="Photograph">
+  <div class="shot has" role="img" aria-label="Children in red costumes performing on stage" style="background-image:url(img/full.jpg)"></div>
+  <h2>Where the afternoon<br><em>happens.</em></h2>
+</section>
+
+<style>
+.day{padding:14vh 12vw 2vh}
+.day-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:4vw;margin-bottom:9vh}
+.day-head h2{font-weight:400;font-size:clamp(32px,4.4vw,80px);letter-spacing:-.05em}
+.row{display:grid;gap:7vw;align-items:end;margin-bottom:13vh}
+.row.a{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.row.b{grid-template-columns:minmax(0,4fr) minmax(0,5fr);padding-left:8vw}
+.row.c{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+.row.d{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.row.b .rp,.row.d .rp{order:2}
+.rp{overflow:hidden;border-radius:3px;--m:0;clip-path:inset(calc(var(--m)*1%) 0 0 0)}
+.rp .shot{width:100%;height:100%}
+.row.a .rp{aspect-ratio:16/10}.row.b .rp{aspect-ratio:5/4}.row.c .rp{aspect-ratio:2/1}.row.d .rp{aspect-ratio:3/2}
+.rt{padding-bottom:1vh}
+.rt h3{font-weight:400;font-size:clamp(30px,3.2vw,58px);letter-spacing:-.045em;line-height:1;margin:18px 0 22px;overflow:hidden;padding-bottom:.12em}
+.rt h3 span{display:block}
+.rt p{margin:0;max-width:27ch;font-size:clamp(16px,1.1vw,18px)}
+@media (max-width:800px){.day-head,.row.a,.row.b,.row.c,.row.d{grid-template-columns:minmax(0,1fr);padding-left:0}.row{gap:28px;margin-bottom:14vh}.row .rp{order:0}}
+</style>
+<section class="day" id="afternoon">
+  <div class="day-head"><div class="lab" data-rise>(02) The afternoon</div><h2 data-rise>Four parts, every school day.</h2></div>
+  <article class="row a">
+    <div class="rp"><div class="shot has" role="img" aria-label="A student with a staff member in an HWGD shirt" style="background-position:center 30%;background-image:url(img/row-pickup.jpg)"></div></div>
+    <div class="rt"><span class="lab">01</span><h3><span>Pickup</span></h3><p>Our bus meets your child at school dismissal. Staff check every student in when they arrive.</p></div>
+  </article>
+  <article class="row b">
+    <div class="rp"><div class="shot has" role="img" aria-label="A girl drawing at a table beside a younger student" style="background-position:center;background-image:url(img/row-homework.jpg)"></div></div>
+    <div class="rt"><span class="lab">02</span><h3><span>Homework</span></h3><p>Grade-level homework help and tutoring come first, so evenings at home stay free.</p></div>
+  </article>
+  <article class="row c">
+    <div class="rp"><div class="shot has" role="img" aria-label="Students running robots on a competition mat" style="background-position:center;background-image:url(img/row-enrichment.jpg)"></div></div>
+    <div class="rt"><span class="lab">03</span><h3><span>Enrichment</span></h3><p>Twelve classes to choose from, including Chinese, chess, robotics and acting. Most welcome beginners.</p></div>
+  </article>
+  <article class="row d">
+    <div class="rp"><div class="shot has" role="img" aria-label="Three girls in wushu competition uniforms" style="background-position:center 25%;background-image:url(img/row-movement.jpg)"></div></div>
+    <div class="rt"><span class="lab">04</span><h3><span>Movement</span></h3><p>Martial arts, acrobatics, dance and conditioning, then parent pickup before 6:00 PM.</p></div>
+  </article>
+</section>
+
+<style>
+.ledger{padding:14vh 12vw 10vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6vh 4vw}
+.ledger>.lab{grid-column:1/-1}
+.rowl{position:relative;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:14px;padding-top:3vh}
+.rowl .rule{position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);transform-origin:0 50%}
+.rowl>span{font-size:clamp(15px,1.1vw,18px);font-weight:500}
+.rowl b{display:block;overflow:hidden;font-family:var(--display);font-weight:400;font-size:clamp(52px,6.6vw,120px);line-height:.95;letter-spacing:-.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rowl b span{display:block}
+.rowl b em{font-size:.5em;letter-spacing:-.02em}
+@media (max-width:800px){.ledger{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="ledger" aria-label="In numbers">
+  <div class="lab" data-rise>(03) In numbers</div>
+  <div class="rowl"><i class="rule"></i><span>Students enrolled</span><b><span>200+</span></b></div>
+  <div class="rowl"><i class="rule"></i><span>Enrichment classes</span><b><span>12</span></b></div>
+  <div class="rowl"><i class="rule"></i><span>Pickup, Monday to Friday</span><b><span>6:00 <em>pm</em></span></b></div>
+</section>
+
+<style>
+.runner{overflow:hidden;padding:2vh 0 9vh}
+.runner div{width:max-content;white-space:nowrap;font-family:var(--display);font-weight:400;font-size:14vw;line-height:1;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+.runner em{color:var(--ink);-webkit-text-stroke:0}
+</style>
+<div class="runner" aria-hidden="true"><div>After school, <em>brighter</em> &middot; After school, <em>brighter</em> &middot; After school, <em>brighter</em></div></div>
+
+<style>
+.pair{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;padding:0 14vw 12vh;align-items:start}
+.pair .p1{aspect-ratio:4/5;margin-top:10vh}.pair .p2{aspect-ratio:5/4}
+@media (max-width:800px){.pair{grid-template-columns:minmax(0,1fr)}.pair .p1{margin-top:0}}
+</style>
+<section class="pair" aria-label="Photographs">
+  <div class="shot has p1" role="img" aria-label="A girl painting a canvas" style="background-image:url(img/pair-art.jpg)"></div>
+  <div class="shot has p2" role="img" aria-label="Students and a teacher at microscopes" style="background-image:url(img/pair-science.jpg)"></div>
+</section>
+
+<style>
+.programs{padding:8vh 6vw;display:flex;flex-direction:column;gap:14px}
+.col{position:relative;padding:44px 32px;border-radius:3px;overflow:hidden}
+.cshot{height:240px;margin:-44px -32px 30px;padding:16px 20px}
+.cshot .lab{white-space:nowrap}
+.col .vt{display:none}
+.col h3{font-weight:400;font-size:clamp(36px,min(5.2vw,11vh),96px);letter-spacing:-.05em;margin:18px 0 28px}
+.col p{margin:0 0 22px;max-width:32ch;font-size:clamp(16px,1.1vw,18px)}
+.col small{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;margin-bottom:22px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:6px}
+@media (min-width:801px){
+html.anim .programs{height:100vh;padding:0;flex-direction:row;gap:0}
+html.anim .col{flex:1 1 0;min-width:0;overflow:hidden;border-radius:0;padding:0}
+html.anim .col:first-child{flex-grow:6}
+html.anim .cshot{position:absolute;left:0;right:0;top:0;height:36vh;margin:0}
+html.anim .col .idx{position:absolute;top:39.5vh;left:3.2vw}
+html.anim .col .vt{display:block;position:absolute;left:3vw;bottom:8vh;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--display);font-size:clamp(20px,1.9vw,32px);letter-spacing:-.03em;white-space:nowrap;opacity:1}
+html.anim .col .in{position:absolute;left:3.2vw;bottom:8vh;width:52vw;opacity:0}
+html.anim .col:first-child .in{opacity:1}
+html.anim .col:first-child .vt{opacity:0}
+}
+</style>
+<section class="programs" id="programs" aria-label="Programs">
+  <article class="col" style="background:var(--tangerine)">
+    <span class="idx lab">(A)</span><span class="vt" aria-hidden="true">After School</span>
+    <div class="shot has cshot" role="img" aria-label="A girl colouring at a table" style="background-image:url(img/col-afterschool.jpg)"></div><div class="in"><h3>After <em>School</em></h3><p>Daily bus pickup, homework help and enrichment for elementary and middle school students.</p><small>Sample: rates to come from the school</small><a class="lnk" href="#visit">Explore after school</a></div>
+  </article>
+  <article class="col" style="background:var(--ink);color:var(--paper)">
+    <span class="idx lab">(B)</span><span class="vt" aria-hidden="true">Camps</span>
+    <div class="shot has cshot" role="img" aria-label="Children on a climbing wall" style="background-image:url(img/col-camps.jpg)"></div><div class="in"><h3>Summer <em>Camps</em></h3><p>Full-day and half-day weeks that mix academics, arts, STEM and sport, with multi-week discounts.</p><small>Sample: 2027 dates to come</small><a class="lnk" href="#visit">Explore camps</a></div>
+  </article>
+  <article class="col" style="background:var(--sun)">
+    <span class="idx lab">(C)</span><span class="vt" aria-hidden="true">Martial Arts</span>
+    <div class="shot has cshot" role="img" aria-label="Two children stretching in team uniforms" style="background-position:center 18%;background-image:url(img/col-martial.jpg)"></div><div class="in"><h3>Martial <em>Arts</em></h3><p>Structured, age-appropriate training for kindergarten to grade 8, with a path to tournaments.</p><small>Sample: schedule to come</small><a class="lnk" href="#visit">Explore martial arts</a></div>
+  </article>
+  <article class="col" style="background:var(--sand)">
+    <span class="idx lab">(D)</span><span class="vt" aria-hidden="true">Enrichment</span>
+    <div class="shot has cshot" role="img" aria-label="A girl playing chess" style="background-image:url(img/col-enrichment.jpg)"></div><div class="in"><h3>Twelve <em>classes</em></h3><p>Languages, STEM, arts and performance. Children pick classes by interest, age and schedule.</p><small>Sample: class times to come</small><a class="lnk" href="#classes">See every class</a></div>
+  </article>
+</section>
+
+<style>
+.classes{padding:14vh 12vw 12vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,5fr);gap:4vw}
+.classes ul{list-style:none;margin:0;padding:0;columns:2;column-gap:5vw}
+.classes li{display:flex;justify-content:space-between;align-items:baseline;gap:24px;border-top:1px solid rgba(43,27,46,.22);padding:1.9vh 0;break-inside:avoid}
+.classes li:nth-child(6){border-bottom:1px solid rgba(43,27,46,.22)}
+.classes li:last-child{border-bottom:1px solid rgba(43,27,46,.22)}
+.nm{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.3vw,42px);line-height:1;--ls:-.045;letter-spacing:calc(var(--ls)*1em);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .3s}
+.ct{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
+.classes li:hover .nm{transform:translateX(2.4vw);color:var(--ember)}
+.peek{position:fixed;left:0;top:0;z-index:40;width:200px;height:260px;margin:-130px 0 0 28px;border-radius:3px;pointer-events:none;opacity:0;display:flex;align-items:flex-end;padding:14px;transition:opacity .25s}
+@media (max-width:800px){.classes{grid-template-columns:minmax(0,1fr)}.classes ul{columns:1}.peek{display:none}}
+</style>
+<section class="classes" id="classes">
+  <div class="lab" data-rise>(04) Twelve classes</div>
+  <ul>
+    <li><span class="nm">Chinese</span><span class="ct">Language</span></li>
+    <li><span class="nm">Language Arts</span><span class="ct">English</span></li>
+    <li><span class="nm">Chess</span><span class="ct">Strategy</span></li>
+    <li><span class="nm">Creative Arts</span><span class="ct">Art</span></li>
+    <li><span class="nm">Acting</span><span class="ct">Performance</span></li>
+    <li><span class="nm">Dance</span><span class="ct">Performance</span></li>
+    <li><span class="nm">First Lego League</span><span class="ct">STEM</span></li>
+    <li><span class="nm">Science Studies</span><span class="ct">STEM</span></li>
+    <li><span class="nm">Martial Art</span><span class="ct">Movement</span></li>
+    <li><span class="nm">Fitness</span><span class="ct">Movement</span></li>
+    <li><span class="nm">Acrobatics</span><span class="ct">Movement</span></li>
+    <li><span class="nm">Strength &amp; Conditioning</span><span class="ct">Movement</span></li>
+  </ul>
+</section>
+<div class="peek lab" aria-hidden="true">Photo</div>
+
+<style>
+.band{height:70vh;position:relative;overflow:hidden;display:grid;place-items:center}
+.band .shot{position:absolute;left:0;right:0;top:-16%;height:132%}
+.band .shot::after{content:"";position:absolute;inset:0;background:rgba(255,246,234,.58)}
+.band h2{position:relative;font-weight:400;font-size:clamp(52px,9.5vw,172px);letter-spacing:-.06em;text-align:center}
+@media (min-width:801px){.band{height:78vh}}
+</style>
+<section class="band" aria-label="Photograph">
+  <div class="shot has" role="img" aria-label="The art room with student paintings on display" style="background-image:url(img/band.jpg)"></div>
+  <h2>Every day<br>until <em>six.</em></h2>
+</section>
+
+<style>
+.visit{background:var(--paper)}
+.visit-panel{min-height:100vh;background:var(--sun);--r:160;clip-path:circle(calc(var(--r)*1vmax) at 50% 50%);padding:13vh 6vw 5vh;display:flex;flex-direction:column;justify-content:space-between;gap:5vh}
+.visit h2{font-weight:400;font-size:clamp(44px,7.2vw,130px);letter-spacing:-.055em;line-height:.92}
+.visit .ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.facts{display:flex;flex-wrap:wrap;gap:32px 6vw;font-weight:500}
+.facts div{flex:1 1 220px}.facts .lab{display:block;margin-bottom:10px}
+.foot-note{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px;padding-top:3vh;border-top:1px solid rgba(43,27,46,.3)}
+</style>
+<section class="visit" id="visit">
+  <div class="visit-panel">
+    <div class="lab">(05) Visit</div>
+    <h2>Come see<br>an <em>afternoon.</em></h2>
+    <div style="display:flex;gap:16px;flex-wrap:wrap">
+      <a class="btn" href="#visit">Book a tour</a>
+      <a class="btn ghost" href="https://app.jackrabbitclass.com/regv2.asp?id=558176">Register online</a>
+    </div>
+    <div class="facts">
+      <div><span class="lab">Where</span>4040 Sorrento Valley Blvd, Suite C<br>San Diego, CA 92121</div>
+      <div><span class="lab">Call</span>(858) 568-6542</div>
+      <div><span class="lab">Open</span>Mon to Fri 9:00 AM to 6:00 PM<br>Sat 10:00 AM to 6:00 PM</div>
+    </div>
+    <div class="foot-note"><span>Golden Dragon Afterschool</span><span>Concept demo. Rates and class times are placeholders.</span></div>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!window.gsap || !window.ScrollTrigger || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('anim');
+  var INK = '#2B1B2E', CLEAR = 'rgba(43,27,46,0)';
+
+  if(window.Lenis){
+    var lenis = new Lenis({lerp:.09});
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function(t){ lenis.raf(t*1000); });
+  }
+
+  // No preloader: the page opens on the full-screen panel. Only the headline settles into place.
+  var hero = gsap.timeline({paused:true});
+  hero.from('.film-copy h1 i',{yPercent:112,stagger:.12,duration:1,ease:'power4.out'},0)
+      .from('.film-copy p',{opacity:0,y:24,duration:.8,ease:'power3.out'},.3)
+      .fromTo('.hint',{opacity:0},{opacity:1,duration:.5},.8);
+  // Always open at the top, and hold the intro until the tab is loaded and actually visible.
+  if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if(ScrollTrigger.clearScrollMemory) ScrollTrigger.clearScrollMemory('manual');
+  window.scrollTo(0,0);
+  var armed = false, started = false;
+  function startIntro(){
+    if(!armed || started || document.hidden) return;
+    started = true;
+    window.scrollTo(0,0);
+    if(lenis) lenis.scrollTo(0,{immediate:true,force:true});
+    ScrollTrigger.update();
+    hero.play();
+  }
+  function arm(){ if(armed) return; armed = true; startIntro(); }
+  function whenLoaded(){ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(arm, arm); } else { arm(); } }
+  if(document.readyState === 'complete') whenLoaded(); else window.addEventListener('load', whenLoaded);
+  setTimeout(arm, 3000);
+  document.addEventListener('visibilitychange', startIntro);
+  // Scrolling folds the full-screen film back into a small card, revealing the big headline behind it.
+  var fold = gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=120%',pin:true,scrub:.6}});
+  fold.fromTo('.film',{'--s':0},{'--s':1,ease:'power1.inOut',duration:1},0)
+      .fromTo('.film-copy',{opacity:1,yPercent:0},{opacity:0,yPercent:-35,ease:'none',duration:.28},0)
+      .fromTo('.film .arc, .film .bar, .tag',{autoAlpha:1},{autoAlpha:0,ease:'none',duration:.4},0)
+      .fromTo('.film .disc',{scale:1.9,xPercent:38,yPercent:-34},{scale:1,xPercent:0,yPercent:0,ease:'power1.inOut',duration:1},0)
+      .fromTo('.tile',{y:function(i,el){return -window.innerHeight*parseFloat(el.dataset.speed);},rotate:function(i){return i%2?14:-14;}},{y:0,rotate:0,ease:'power1.out',duration:1},0)
+      .fromTo('.big i',{yPercent:118},{yPercent:0,stagger:.12,ease:'power2.out',duration:.45},.42)
+      .to('.hint',{yPercent:500,ease:'none',duration:.2},0)
+      .to({}, {duration:.3});
+
+  // (01) Lines rise out of their own baseline; the capsule stretches mid-sentence.
+  var sayWords = [];
+  document.querySelectorAll('.ln > span').forEach(function(s){
+    var parts = s.textContent.split(/(\s+)/); s.textContent = '';
+    parts.forEach(function(p){
+      if(!p) return;
+      if(/^\s+$/.test(p)){ s.appendChild(document.createTextNode(p)); return; }
+      var w = document.createElement('span'); w.textContent = p; s.appendChild(w); sayWords.push(w);
+    });
+  });
+  gsap.fromTo(sayWords,{color:'rgba(43,27,46,.26)'},{color:INK,duration:.36,stagger:.1,ease:'sine.inOut',scrollTrigger:{trigger:'.say',start:'top top',end:'+=140%',pin:true,scrub:.5}});
+
+  var mm = gsap.matchMedia();
+  mm.add('(min-width: 801px)', function(){
+    // Full-screen photo opens from a letterbox slit.
+    var full = gsap.timeline({scrollTrigger:{trigger:'.full',start:'top top',end:'+=70%',pin:true,scrub:.5}});
+    full.fromTo('.full .shot',{'--o':1},{'--o':0,duration:1,ease:'power2.inOut'},0)
+        .from('.full .dir, .full .shot .lab',{opacity:0,duration:.2},.75)
+        .from('.full h2',{yPercent:60,opacity:0,duration:.35},.6);
+
+    // Programs: slim columns open one at a time.
+    var cols = gsap.utils.toArray('.col');
+    var prog = gsap.timeline({scrollTrigger:{trigger:'.programs',start:'top top',end:'+=170%',pin:true,scrub:.5}});
+    cols.forEach(function(c,i){
+      if(!i) return;
+      var t = i - .7, prev = cols[i-1];
+      prog.to(prev,{flexGrow:1,duration:.6,ease:'power2.inOut'},t)
+          .to(c,{flexGrow:6,duration:.6,ease:'power2.inOut'},t)
+          .to(prev.querySelector('.in'),{opacity:0,duration:.15},t)
+          .to(c.querySelector('.vt'),{opacity:0,duration:.15},t)
+          .to(prev.querySelector('.vt'),{opacity:1,duration:.2},t+.45)
+          .fromTo(c.querySelector('.in'),{opacity:0,y:40},{opacity:1,y:0,duration:.25},t+.4);
+    });
+    prog.to({}, {duration:.5});
+
+    // Closing: a small sun rises and opens into the last screen.
+    var end = gsap.timeline({scrollTrigger:{trigger:'.visit',start:'top top',end:'+=80%',pin:true,scrub:.5}});
+    end.fromTo('.visit-panel',{'--r':5},{'--r':110,duration:1,ease:'power2.in'},0)
+       .from('.visit-panel > *',{opacity:0,y:50,stagger:.07,duration:.3},.62);
+
+    // Class list preview follows the pointer.
+    var peek = document.querySelector('.peek'), tones = ['#FFCB45','#FF8A4C','#FF9DB0','#CDB1F5'];
+    var pics = {0:'chinese',2:'chess',3:'art',5:'dance',6:'lego',7:'science',8:'martial',9:'fitness'};
+    var px = gsap.quickTo(peek,'x',{duration:.5,ease:'power3'}), py = gsap.quickTo(peek,'y',{duration:.5,ease:'power3'});
+    var rows = gsap.utils.toArray('.classes li');
+    var move = function(e){ px(e.clientX); py(e.clientY); };
+    rows.forEach(function(r,i){
+      r.addEventListener('mouseenter',function(){ peek.style.background = pics[i] ? 'center/cover url(img/peek-'+pics[i]+'.jpg)' : tones[i%4]; peek.textContent = pics[i] ? '' : 'Photo'; peek.style.opacity = 1; });
+      r.addEventListener('mouseleave',function(){ peek.style.opacity = 0; });
+      r.addEventListener('mousemove',move);
+    });
+  });
+
+  // (03) Rules draw across and the figures rise from behind them.
+  gsap.utils.toArray('.rowl').forEach(function(r){
+    var st = {trigger:r,start:'top 92%',end:'top 52%',scrub:.5};
+    gsap.from(r.querySelector('.rule'),{scaleX:0,ease:'none',scrollTrigger:st});
+    gsap.from(r.querySelector('b span'),{yPercent:105,ease:'none',scrollTrigger:{trigger:r,start:'top 92%',end:'top 52%',scrub:.5}});
+  });
+
+  gsap.fromTo('.runner div',{xPercent:4},{xPercent:-46,ease:'none',scrollTrigger:{trigger:'.runner',start:'top bottom',end:'bottom top',scrub:true}});
+
+  // (04) Each class name settles from wide tracking as its row arrives.
+  gsap.utils.toArray('.classes .nm').forEach(function(n){
+    gsap.fromTo(n,{'--ls':.28,opacity:.25},{'--ls':-.045,opacity:1,ease:'power2.out',scrollTrigger:{trigger:n,start:'top 96%',end:'top 66%',scrub:.4}});
+  });
+
+  // (02) Each photo unmasks upward while it settles from a slight zoom; the title rises once.
+  gsap.utils.toArray('.row').forEach(function(r){
+    var rp = r.querySelector('.rp');
+    gsap.fromTo(rp,{'--m':100},{'--m':0,ease:'power2.out',scrollTrigger:{trigger:r,start:'top 96%',end:'top 38%',scrub:.5}});
+    gsap.fromTo(rp.querySelector('.shot'),{scale:1.22},{scale:1,ease:'none',scrollTrigger:{trigger:r,start:'top 96%',end:'bottom 30%',scrub:.5}});
+    gsap.fromTo(r.querySelector('.rt'),{y:'9vh'},{y:'-5vh',ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom top',scrub:true}});
+    var st = {trigger:r.querySelector('.rt'),start:'top 82%',once:true};
+    gsap.from(r.querySelector('h3 span'),{yPercent:112,duration:1.1,ease:'power4.out',scrollTrigger:st});
+    gsap.from(r.querySelectorAll('.rt .lab, .rt p'),{opacity:0,y:24,duration:.9,stagger:.12,delay:.15,ease:'power3.out',scrollTrigger:{trigger:r.querySelector('.rt'),start:'top 82%',once:true}});
+  });
+
+  // Photographs drift at different speeds.
+  gsap.fromTo('.pair .p1',{y:'10vh'},{y:'-16vh',ease:'none',scrollTrigger:{trigger:'.pair',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.pair .p2',{y:'-4vh'},{y:'8vh',ease:'none',scrollTrigger:{trigger:'.pair',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.band .shot',{yPercent:-10},{yPercent:10,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.band h2',{yPercent:45,scale:.86},{yPercent:-25,scale:1,ease:'none',scrollTrigger:{trigger:'.band',start:'top bottom',end:'bottom top',scrub:true}});
+
+  gsap.utils.toArray('[data-rise]').forEach(function(el){
+    gsap.from(el,{y:40,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%',once:true}});
+  });
+
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+
+  var nav = document.querySelector('.nav');
+  ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){ nav.classList.toggle('hide', s.direction===1 && s.scroll()>300); }});
+})();
+</script>
+</body>
+</html>

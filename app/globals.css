@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { @apply bg-paper; color-scheme: light; }
+  body { @apply bg-paper font-body text-[16px] leading-[1.5] text-ink; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-display font-medium leading-[.95] tracking-[-.035em]; text-wrap: balance; }
+  a:focus-visible, button:focus-visible { outline: 3px solid theme("colors.ink"); outline-offset: 4px; }
+}
+
+@layer components {
+  .lab { @apply text-[12px] font-semibold uppercase tracking-[.14em]; }
+
+  /* Hero mask. GSAP tweens the custom property, never the clip-path string. */
+  .film { --s: 0; clip-path: inset(calc(var(--s) * 31%) calc(var(--s) * 37%) round calc(var(--s) * 36px)); }
+  .film-veil { opacity: calc(var(--s) * .62); }
+
+  /* --w is the frame's step width; --open takes it from a 4:3 frame to the hero photo's exact box. */
+  .preloader-frame {
+    --w: 26vw; --open: 0; --step: min(var(--w), 115vh);
+    position: absolute; left: 50%; transform: translate(-50%, -50%); overflow: hidden;
+    top: calc(50% * (1 - var(--open)) + 50vh * var(--open));
+    width: calc(var(--step) * (1 - var(--open)) + 100% * var(--open));
+    height: calc(var(--step) * .75 * (1 - var(--open)) + 100vh * var(--open));
+    border-radius: calc(6px * (1 - var(--open)));
+  }
+  .preloader-shade { opacity: var(--open); }
+
+  /* Paper grain over the gradient placeholder. */
+  .grain::before {
+    content: ""; position: absolute; inset: 0; opacity: .32; mix-blend-mode: multiply; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Between first paint and hydration: hold the intro's starting frame so nothing flashes. */
+  html.pre [data-intro] { opacity: 0; }
+  html.pre [data-big] { visibility: hidden; }
+}
+
+/* Preloader: hidden unless the boot script marks this load (lib/motion-boot.ts). Kept out of the
+   layers above, where Tailwind drops rules for class names it cannot find in the markup. */
+.preloader { display: none; }
+html.preload .preloader { display: block; }
+/* The reserved gutter keeps the page from changing width when the scrollbar comes back. */
+html.preload { overflow: hidden; scrollbar-gutter: stable; }
+/* Otherwise <body> turns into a second scroll container and reserves a gutter of its own. */
+html.preload body { overflow: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
